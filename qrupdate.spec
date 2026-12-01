@@ -12,7 +12,7 @@
 
 Summary:	Fortran library for fast updates of QR/Cholesky decompositions
 Name:		qrupdate
-Version:	1.2.0
+Version:	1.3.1
 Release:	1
 License:	GPLv3+
 Group:		Development/Other
@@ -48,7 +48,7 @@ built against %{name}.
 %package -n %{devname}
 Summary:	qrupdate development files
 Group:		Development/Other
-Requires:	%{libname} = %{version}-%{release}
+Requires:	%{libname} = %{EVRD}
 Provides:	%{name}-devel = %{version}-%{release}
 %rename 	%mklibname %{name} -d -s
 
@@ -61,7 +61,8 @@ that use %{name}.
 
 %files -n %{devname}
 %license LICENSE
-%doc README.md CHANGELOG
+%doc README.md CHANGELOG.md
+%{_includedir}/qrupdate
 %{_libdir}/pkgconfig/*
 %{_libdir}/cmake/*
 %{_libdir}/*.so
@@ -69,7 +70,7 @@ that use %{name}.
 #-----------------------------------------------------------------------
 
 %prep
-%autosetup -p1 -n qrupdate-ng-v1.2.0
+%autosetup -p1 -n qrupdate-ng-v%{version}
 
 sed -i qrupdate.pc.in \
 	-e "s|Requires: blas, lapack|Requires: %{blaslib}|"
