@@ -20,6 +20,8 @@ Url:		https://gitlab.mpi-magdeburg.mpg.de/koehlerm/qrupdate-ng
 Source0:	https://gitlab.mpi-magdeburg.mpg.de/koehlerm/qrupdate-ng/-/archive/v%{version}/%{name}-ng-v%{version}.tar.bz2
 Source100:	qrupdate.rpmlintrc
 BuildRequires:	gcc-gfortran
+BuildRequires:	cmake
+BuildRequires:	ninja
 BuildRequires:	pkgconfig(%{blaslib})
 
 %description
