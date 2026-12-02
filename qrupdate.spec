@@ -79,6 +79,11 @@ sed -i qrupdate.pc.in \
 
 %build
 export FC=gfortran
+# gfortran objects are not PIC. clang links the Fortran/C check as PIE,
+# and lld rejects R_X86_64_32S on x86_64.
+%set_build_flags
+export FFLAGS="${FFLAGS} -fPIC"
+export FCFLAGS="${FCFLAGS} -fPIC"
 %cmake -Wno-dev \
 	-DBLA_VENDOR:STRING=FlexiBLAS \
 	-G Ninja
